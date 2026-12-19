@@ -20,7 +20,7 @@
 #      - type: youtube
 #        src: https://youtu.be/xxxxxxxxxxx
 #
-#  ※ 値に「: 」や「#」を含む場合は "" で囲んでください。
+#  ※ 値に「: 」や「#」を含む場合、値が「-」だけの場合は "" で囲んでください。
 # ==========================================================================
 
 - id: vid-006
@@ -298,7 +298,7 @@
   category: others
   tags: [動画編集]
   date: "2026.11.24"
-  client: -
+  client: "-"
   duration: 3日
   thumbnail:
   description: YouTube動画編集を担当しました。
