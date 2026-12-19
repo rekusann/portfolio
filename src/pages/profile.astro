@@ -12,8 +12,13 @@ import { assetUrl } from "../lib/works";
             3DCGを用いた映像やグラフィックデザインを制作しています。<br>
             絵を描いたり映画を見るのが好きです。
         </p>
-        <a class="profile__x" href={site.links.x} target="_blank" rel="noopener noreferrer">
-            <img src={assetUrl("images/x-logo.png")} alt={`X（${site.xHandle}）`} width="288" height="270">
-        </a>
+        <div class="profile__links">
+            <a href={site.links.x} target="_blank" rel="noopener noreferrer">
+                <img class="profile__x" src={assetUrl("images/x-logo.png")} alt={`X（${site.xHandle}）`} width="288" height="270">
+            </a>
+            <a href={site.links.studio} target="_blank" rel="noopener noreferrer">
+                <img class="profile__studio" src={assetUrl("images/revati-studio-logo.webp")} alt="REVATI STUDIO" width="282" height="78">
+            </a>
+        </div>
     </section>
 </BaseLayout>

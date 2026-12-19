@@ -335,7 +335,8 @@ main:has(> .not-found) { display: flex; }  /* 画面の高さいっぱいを使�
   line-height: 1.3;
 }
 .profile__name span { color: var(--fg-60); font-size: 15px; font-weight: 500; }
-.profile__x { display: inline-block; margin-top: 28px; }
+.profile__links { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+.profile__links a { display: block; }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .mail__copy {
   height: 24px;
@@ -348,7 +349,9 @@ main:has(> .not-found) { display: flex; }  /* 画面の高さいっぱいを使�
 }
 .mail__copy:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .mail__status { color: var(--fg-60); font-size: 13px; }
-.profile__x img { width: 24px; height: auto; }
+.profile__links img { display: block; height: auto; }
+.profile__x { width: 24px; }
+.profile__studio { width: 87px; } /* 高さを X のロゴ（24px）に揃える */
 
 /* ---------- フッター ---------- */
 .footer {
