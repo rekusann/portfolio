@@ -9,7 +9,8 @@ export const site = {
   ogImage: "images/og.jpg", // SNS 共有用。LINE などで表示されるよう JPG / PNG にする
   xHandle: "@nihilnovem",
   links: {
-    x: "https://x.com/nihilnovem"
+    x: "https://x.com/nihilnovem",
+    studio: "https://studio.revati.jp/"
   },
   contact: {
     // スパム対策：ページのソースに「〜@〜」の形で書かないよう、@ の前後に分けて持つ（表示は contact.astro のスクリプトで組み立てる）
