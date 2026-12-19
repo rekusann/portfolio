@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const { mail, discord } = site.contact;
+---
+
+<BaseLayout title="Contact" section="contact">
+    <section class="simple">
+        <h1>Contact</h1>
+        <p>お仕事のご依頼・ご相談はこちらから！</p>
+        <dl class="specs">
+            <div>
+                <dt>Mail</dt>
+                <!-- スパム対策：アドレスはスクリプトで組み立てて表示する（ソースに「〜@〜」の形で書かない） -->
+                <dd class="mail" data-user={mail.user} data-domain={mail.domain}>
+                    <span class="mail__address"><noscript>JavaScript を有効にすると表示されます</noscript></span>
+                    <button class="mail__copy" type="button" hidden>コピー</button>
+                    <span class="mail__status" role="status"></span>
+                </dd>
+            </div>
+            <div><dt>Discord</dt><dd>{discord}</dd></div>
+        </dl>
+    </section>
+</BaseLayout>
+
+<script>
+    const box = document.querySelector<HTMLElement>(".mail")!;
+    const address = [box.dataset.user, box.dataset.domain].join("@");
+    const text = box.querySelector<HTMLElement>(".mail__address")!;
+    const button = box.querySelector<HTMLButtonElement>(".mail__copy")!;
+    const status = box.querySelector<HTMLElement>(".mail__status")!;
+    let timer = 0;
+
+    text.textContent = address;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(address);
+            status.textContent = "コピーしました";
+        } catch {
+            // コピーできない環境では、アドレスを選択状態にして手動でコピーしてもらう
+            getSelection()?.selectAllChildren(text);
+            status.textContent = "選択したアドレスをコピーしてください";
+        }
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+            status.textContent = "";
+        }, 2500);
+    });
+</script>

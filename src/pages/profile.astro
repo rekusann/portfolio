@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import { assetUrl } from "../lib/works";
+---
+
+<BaseLayout title="Profile" section="profile">
+    <section class="simple">
+        <h1>Profile</h1>
+        <p class="profile__name">reku<span>Mutsuki Hirata</span></p>
+        <p>
+            3DCGを用いた映像やグラフィックデザインを制作しています。<br>
+            絵を描いたり映画を見るのが好きです。
+        </p>
+        <a class="profile__x" href={site.links.x} target="_blank" rel="noopener noreferrer">
+            <img src={assetUrl("images/x-logo.png")} alt={`X（${site.xHandle}）`} width="288" height="270">
+        </a>
+    </section>
+</BaseLayout>

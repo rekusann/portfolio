@@ -1,0 +1,121 @@
+---
+/* ホーム上部の映像スライダー。映像と秒数は data/site.ts の slides / slideSeconds で設定 */
+import { slides, slideSeconds } from "../data/site";
+import { assetUrl } from "../lib/works";
+---
+
+<section class="slider" aria-label="ピックアップ映像" aria-roledescription="カルーセル"
+    data-seconds={slideSeconds} data-starts={JSON.stringify(slides.map((slide) => slide.start))}>
+    <div class="slider__stage">
+        {slides.map(({ src }, i) => (
+            <div class="slide">
+                <video src={assetUrl(src)} muted loop playsinline preload={i === 0 ? "auto" : "metadata"} aria-hidden="true"></video>
+            </div>
+        ))}
+        <button class="slider__toggle" type="button"></button>
+    </div>
+    <div class="slider__bars">
+        {slides.map((_, i) => (
+            <button type="button" aria-label={`映像${i + 1}を表示`}><span><i></i></span></button>
+        ))}
+    </div>
+</section>
+
+<script>
+    import { reducedMotion } from "../scripts/smooth-scroll";
+
+    const PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0v14l12-7z"/></svg>';
+    const PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg>';
+
+    const root = document.querySelector<HTMLElement>(".slider")!;
+    const stage = root.querySelector<HTMLElement>(".slider__stage")!;
+    const toggle = root.querySelector<HTMLButtonElement>(".slider__toggle")!;
+    const slides = [...root.querySelectorAll<HTMLElement>(".slide")];
+    const videos = slides.map((slide) => slide.querySelector("video")!);
+    const bars = [...root.querySelectorAll<HTMLButtonElement>(".slider__bars button")];
+    const fills = bars.map((bar) => bar.querySelector("i")!);
+    const seconds = Number(root.dataset.seconds);
+    const starts: number[] = JSON.parse(root.dataset.starts || "[]");
+    const positions = slides.map(() => NaN);
+
+    let active = 0;
+    let elapsed = 0;
+    let playing = !reducedMotion.matches;
+
+    function showSlide(index: number) {
+        const count = slides.length;
+        active = (index + count) % count;
+        elapsed = 0;
+
+        slides.forEach((slide, i) => {
+            // 現在の映像を中央に、残りを左右に置いて無限に回す
+            let position = (i - active + count) % count;
+            if (position > count / 2) position -= count;
+            slide.style.transition = Math.abs(position - positions[i]) > 1 ? "none" : "";
+            slide.style.transform = `translateX(${position * 100}%)`;
+            positions[i] = position;
+        });
+        videos[active].currentTime = starts[active] ?? 0;
+        bars.forEach((bar, i) => {
+            if (i === active) bar.setAttribute("aria-current", "true");
+            else bar.removeAttribute("aria-current");
+            fills[i].style.transform = "";
+        });
+    }
+
+    function renderToggle() {
+        toggle.innerHTML = playing ? PAUSE : PLAY;
+        toggle.setAttribute("aria-label", playing ? "スライダーを一時停止" : "スライダーを再生");
+        toggle.classList.toggle("is-paused", !playing);
+    }
+
+    let previousTime = 0;
+    function tick(now: number) {
+        const delta = Math.min((now - previousTime) / 1000, 0.25);
+        previousTime = now;
+
+        videos.forEach((video, i) => {
+            if (playing && i === active) {
+                if (video.paused) video.play().catch(() => {});
+            } else if (!video.paused) {
+                video.pause();
+            }
+        });
+
+        if (playing) {
+            // 読み込み待ちの間は進めない（読み込みに失敗したときは、止まらず次へ）
+            const video = videos[active];
+            if (video.readyState >= 3 || video.error) elapsed += delta;
+            if (elapsed >= seconds) showSlide(active + 1);
+        }
+        // 一時停止中は、止めた位置のまま表示する
+        const progress = Math.min(elapsed / seconds, 1);
+        fills[active].style.transform = `translateX(${(progress - 1) * 101}%)`;
+        requestAnimationFrame(tick);
+    }
+
+    bars.forEach((bar, i) => bar.addEventListener("click", () => showSlide(i)));
+    toggle.addEventListener("click", () => {
+        playing = !playing;
+        renderToggle();
+    });
+
+    // 左右にドラッグ・スワイプで切り替え
+    let dragStart: number | null = null;
+    stage.addEventListener("pointerdown", (event) => {
+        if (!(event.target as HTMLElement).closest("button")) dragStart = event.clientX;
+    });
+    window.addEventListener("pointerup", (event) => {
+        if (dragStart === null) return;
+        const distance = event.clientX - dragStart;
+        dragStart = null;
+        if (Math.abs(distance) > 50) showSlide(active + (distance < 0 ? 1 : -1));
+    });
+    window.addEventListener("pointercancel", () => {
+        dragStart = null;
+    });
+
+    showSlide(0);
+    renderToggle();
+    requestAnimationFrame(tick);
+</script>

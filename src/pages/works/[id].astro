@@ -1,83 +1,102 @@
 ---
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import WorkDetail from "../../components/WorkDetail.astro";
-import Lightbox from "../../components/Lightbox.astro";
-import { assetUrl, getWorks, thumbnailAlt, type Work } from "../../lib/works";
+import Tags from "../../components/Tags.astro";
+import { assetUrl, base, getWorks, youtubeId, type Work } from "../../lib/works";
 
 export const getStaticPaths = (async () => {
     const works = await getWorks();
-    return works.map((work, i) => ({
-        params: { id: work.id },
-        props: { work, prev: works[i - 1] ?? null, next: works[i + 1] ?? null }
-    }));
+    return works.map((work) => ({ params: { id: work.id }, props: { work } }));
 }) satisfies GetStaticPaths;
 
 interface Props {
     work: Work;
-    prev: Work | null;
-    next: Work | null;
 }
 
-const { work, prev, next } = Astro.props;
-const { title, type, description } = work.data;
+const { work } = Astro.props;
+const { title, description, client, role, duration, media, thumbnail } = work.data;
+const specs = [["クライアント", client], ["担当", role], ["制作期間", duration]].filter(([, value]) => value);
+// 説明文の中の URL をリンクにする
+const parts = description.split(/(https?:\/\/[^\s]+)/);
 ---
 
-<BaseLayout
-    title={title}
-    description={description || `${title}（${type}）`}
-    image={work.data.thumbnail}
-    imageAlt={thumbnailAlt(work)}
-    type="article"
->
-    <div class="work-page" id="workPage">
-        <a class="work-page__back" href={assetUrl("")}>← 作品一覧へ</a>
-
-        <div class="work-page__panel">
-            <WorkDetail work={work} headingTag="h1" />
-
-            <nav class="work-nav" aria-label="作品の移動">
-                {prev ? (
-                    <a class="work-nav__link work-nav__link--prev" href={prev.path} rel="prev" data-work-nav="prev">
-                        <span class="work-nav__label">← 前の作品</span>
-                        <span class="work-nav__title">{prev.data.title}</span>
-                    </a>
-                ) : <span class="work-nav__link work-nav__link--prev" aria-hidden="true"></span>}
-                {next ? (
-                    <a class="work-nav__link work-nav__link--next" href={next.path} rel="next" data-work-nav="next">
-                        <span class="work-nav__label">次の作品 →</span>
-                        <span class="work-nav__title">{next.data.title}</span>
-                    </a>
-                ) : <span class="work-nav__link work-nav__link--next" aria-hidden="true"></span>}
-            </nav>
+<BaseLayout title={title} description={description || title} image={thumbnail} type="article">
+    <article class="work">
+        <a class="back" href={base} id="back">← Works</a>
+        <h1 class="work__title">{title}</h1>
+        <div class="work__meta">
+            <Tags work={work} />
+            <time datetime={work.dateLabel.replaceAll("/", "-")}>{work.dateLabel}</time>
         </div>
-    </div>
 
-    <Lightbox />
+        <div class="work__body">
+            <div class="media">
+                {media.map((item, i) => {
+                    if (item.type === "image") {
+                        return <img src={assetUrl(item.src)} alt={item.alt || title} decoding="async" loading={i ? "lazy" : "eager"}>;
+                    }
+                    if (item.type === "youtube") {
+                        const id = youtubeId(item.src);
+                        // 最初の動画は作品のサムネイル、2本目以降は YouTube のサムネイルを表示
+                        const poster = i === 0 ? assetUrl(thumbnail) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+                        return (
+                            <a class="video" href={item.src} target="_blank" rel="noopener noreferrer" data-youtube={id} aria-label="動画を再生">
+                                <img src={poster} alt="" loading="lazy">
+                                <span class="video__play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0v14l12-7z"/></svg></span>
+                            </a>
+                        );
+                    }
+                    return (
+                        <a class="video" href={item.src} target="_blank" rel="noopener noreferrer">
+                            <img src={assetUrl(thumbnail)} alt="" loading="lazy">
+                            <span class="video__label">Xの投稿を見る ↗</span>
+                        </a>
+                    );
+                })}
+            </div>
+
+            {description && (
+                <p class="work__text">
+                    {parts.map((part, i) => (i % 2 ? <a href={part} target="_blank" rel="noopener noreferrer">{part}</a> : part))}
+                </p>
+            )}
+
+            {specs.length > 0 && (
+                <dl class="specs">
+                    {specs.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+                </dl>
+            )}
+        </div>
+    </article>
 </BaseLayout>
 
 <script>
-    import { isNavigationKey, loadXWidgets, onSwipe } from "../../scripts/ui";
+    // 一覧から来たときは「← Works」で戻る（絞り込みとスクロール位置がそのまま残る）
+    const back = document.querySelector<HTMLAnchorElement>("#back")!;
+    back.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const from = document.referrer ? new URL(document.referrer) : null;
+        if (from && from.origin === location.origin && from.pathname === new URL(back.href).pathname && history.length > 1) {
+            event.preventDefault();
+            history.back();
+        }
+    });
 
-    const page = document.querySelector<HTMLElement>("#workPage");
-
-    if (page) {
-        loadXWidgets(page);
-
-        const goTo = (direction: "prev" | "next") => {
-            const link = page.querySelector<HTMLAnchorElement>(`a[data-work-nav="${direction}"]`);
-            if (link) window.location.href = link.href;
-        };
-
-        document.addEventListener("keydown", (event) => {
-            if (document.querySelector("dialog[open]")) return;
-            const direction = isNavigationKey(event);
-            if (direction) goTo(direction);
-        });
-
-        onSwipe(page, {
-            left: () => goTo("next"),
-            right: () => goTo("prev")
-        });
-    }
+    // サムネイルを押したら、その場で YouTube の埋め込みに差し替える
+    document.addEventListener("click", (event) => {
+        const video = (event.target as HTMLElement).closest<HTMLAnchorElement>("[data-youtube]");
+        if (!video || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const box = document.createElement("div");
+        box.className = "video";
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.dataset.youtube!)}?autoplay=1&rel=0`;
+        iframe.title = "YouTube動画";
+        iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        box.append(iframe);
+        video.replaceWith(box);
+        iframe.focus();
+    });
 </script>
