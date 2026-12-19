@@ -1,0 +1,16 @@
+---
+/* 作品のタグ。先頭の塗りつぶしがカテゴリ、続く枠線がタグ。クリックで一覧をそのタグ（カテゴリ）に絞り込む */
+import { categories } from "../data/site";
+import { listUrl, type Work } from "../lib/works";
+
+interface Props {
+    work: Work;
+}
+
+const { category, tags } = Astro.props.work.data;
+---
+
+<div class="tags">
+    <a class="tag tag--category" href={listUrl({ cat: category })} data-to-list>{categories[category].tag}</a>
+    {tags.map((tag) => <a class="tag" href={listUrl({ tag })} data-tag={tag} data-to-list>{tag}</a>)}
+</div>

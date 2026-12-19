@@ -1,18 +1,19 @@
 # ==========================================================================
-#  テンプレート（コピーして下に追加してください）
+#  作品データ。テンプレートをコピーして追加してください（並び順は date で自動）
 #
 #  - id: sample-project                 # 固有ID（英数字・ハイフン）。URL /works/sample-project/ になります
 #    title: 作品タイトル
-#    type: Graphic Design / Poster      # 一覧・詳細に表示する制作タイプ
-#    category: graphic                  # graphic / video / web / others
+#    category: video                    # video / graphic / others（others は All に出さず、テキストの箇条書きで表示）
+#    tags: [3DCG, 自主制作]              # タグ（自由入力）。クリックするとそのタグの作品だけを表示
 #    date: "2026.10.01"                 # 公開日。"YYYY" / "YYYY.MM" / "YYYY.MM.DD"。必ず "" で囲む
-#    duration: 2週間                     # 製作期間（省略可）
 #    client: クライアント名               # クライアント（省略可）
-#    thumbnail: images/sample.webp      # 一覧・OGP用サムネイル（public 以下）
+#    role: Direction, Modeling          # 担当（省略可）
+#    duration: 2週間                     # 制作期間（省略可）
+#    thumbnail: images/sample.webp      # 一覧・SNS共有用のサムネイル（public 以下）
 #    description: |                     # 説明（省略可）。| を使うと複数行で書けます
 #      1行目
 #      2行目
-#    media:                             # 詳細に表示するメディア。複数並べるとギャラリーになります
+#    media:                             # 詳細に表示するメディア。上から順に並びます
 #      - type: image                    # image / youtube / x
 #        src: images/sample-full.webp   # 画像パス / YouTube URL / X投稿URL
 #        alt: 作品画像の説明              # 画像の代替テキスト（image のみ）
@@ -22,69 +23,83 @@
 #  ※ 値に「: 」や「#」を含む場合は "" で囲んでください。
 # ==========================================================================
 
+- id: car-001
+  title: "Car Animation \"The First Dose\""
+  category: video
+  tags: [3DCG, 自主制作]
+  date: "2026.12.11"
+  client: 美作小夜子
+  role: "Direction, Modeling, Animation"
+  duration: 2週間
+  thumbnail: images/car-001.webp
+  description: E-sportsチーム「Dopamine Junkys」の結成発表映像の3DCGアニメーション制作を担当しました。
+  media:
+    - type: youtube
+      src: https://www.youtube.com/watch?v=X_w0LHofTYg
+
 - id: gra-001
   title: REVATI OWCS ロスター発表告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2025.05.10"
-  duration: 3日
   client: REVATI
+  duration: 3日
   thumbnail: images/gra-001.webp
   description: Overwatchの公式大会 “OWCS2025 JP STAGE2” に出場したeSportsチーム・REVATIのロスターの告知用画像を制作しました。
   media:
     - type: image
       src: images/gra-001.webp
       alt: esports poster
-      
+
 - id: gra-002
   title: REVATI CC部門 新メンバー告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2025.05.18"
-  duration: 3日
   client: REVATI
+  duration: 3日
   thumbnail: images/gra-002.webp
   description: eSportsチーム・REVATIのコンテンツクリエイター部門の新メンバーを告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-002.webp
       alt: esports poster
-            
+
 - id: gra-003
   title: REVATI CC部門 新メンバー告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2025.07.25"
-  duration: 5日
   client: REVATI
+  duration: 5日
   thumbnail: images/gra-003.webp
   description: eSportsチーム・REVATIのコンテンツクリエイター部門の新メンバーを告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-003.webp
       alt: esports poster
-            
+
 - id: gra-004
   title: Toxic Hamster 新ロスター告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2025.08.01"
-  duration: 3日
   client: REVATI
+  duration: 3日
   thumbnail: images/gra-004.webp
   description: eSportsチーム・Toxic Hamsterの新ロスターメンバーを告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-004.webp
       alt: esports poster
-            
+
 - id: gra-005
   title: REVATI Studio ブランディング
-  type: Graphic Design / Branding
   category: graphic
+  tags: [Branding]
   date: "2025.07.23"
-  duration: 1ヶ月
   client: REVATI
+  duration: 1ヶ月
   thumbnail: images/gra-005.webp
   description: クリエイティブスタジオ・REVATI Studioのブランディング(キービジュアル・ロゴ制作)を担当しました。
   media:
@@ -94,84 +109,84 @@
     - type: image
       src: images/gra-005-1.webp
       alt: logo
-            
+
 - id: gra-006
   title: REVATI Academy 新チーム告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.02.03"
-  duration: 4日
   client: REVATI
+  duration: 4日
   thumbnail: images/gra-006.webp
   description: eSportsチーム・REVATIのOverwatch Academy部門の新チームを告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-006.webp
       alt: esports poster
-            
+
 - id: gra-007
   title: REVATI osato脱退告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.03.05"
-  duration: 2日
   client: REVATI
+  duration: 2日
   thumbnail: images/gra-007.webp
   description: eSportsチーム・REVATIのコンテンツクリエイター部門に所属していたosatoさんの脱退を告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-007.webp
       alt: esports poster
-                  
+
 - id: gra-008
   title: REVATI × O2 Blast Collaborative Project 告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.03.22"
-  duration: 2日
   client: REVATI
+  duration: 2日
   thumbnail: images/gra-008.webp
   description: eSportsチーム・REVATIと韓国のeSportsチーム・O2 Blastの共同プロジェクトを告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-008.webp
       alt: esports poster
-                  
+
 - id: gra-009
   title: REVATI Overwatch女子部門 告知ポスター
-  type: Graphic Design / Poster & Illustration
   category: graphic
+  tags: [Poster, Illustration]
   date: "2026.03.26"
-  duration: 2日
   client: REVATI
+  duration: 2日
   thumbnail: images/gra-009.webp
   description: eSportsチーム・REVATIのOverwatch 女子部門の新設を告知する画像およびイラストを制作しました。
   media:
     - type: image
       src: images/gra-009.webp
       alt: esports poster
-                        
+
 - id: gra-013
   title: REVATI Academy 告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.04.21"
-  duration: 1日
   client: REVATI
+  duration: 1日
   thumbnail: images/gra-013.webp
   description: eSportsチーム・REVATIのOverwatch Academy部門に関して告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-013.webp
       alt: esports poster
-                        
+
 - id: gra-011
   title: REVATI Community Cup Gateway
-  type: Graphic Design / 配信デザイン
   category: graphic
+  tags: [配信デザイン]
   date: "2026.05.05"
-  duration: 10日
   client: REVATI
+  duration: 10日
   thumbnail: images/gra-011.webp
   description: eSportsチーム・REVATIが運営したOverwatchのコミュニティ大会“Gateway”の配信デザインを担当しました。
   media:
@@ -184,14 +199,14 @@
     - type: image
       src: images/gra-012.webp
       alt: design
-                        
+
 - id: gra-014
   title: Slay the Spire 2 大会「コミュステ杯」キービジュアル
-  type: Graphic Design / Key Visual
   category: graphic
+  tags: [Key Visual]
   date: "2026.04.30"
-  duration: 7日
   client: コミュステ
+  duration: 7日
   thumbnail: images/gra-014.webp
   description: 株式会社RegalCast eスポーツ事業部 Rise様が運営する 「コミュステ」が開催したSlay the Spire 2の大会のキービジュアルを制作しました。
   media:
@@ -200,231 +215,230 @@
       alt: key visual
     - type: x
       src: https://x.com/the_comm_stage/status/2054149861172465958
-                        
+
 - id: gra-015
   title: REVATI 破壊神こたろ 脱退告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.06.29"
-  duration: 2日
   client: REVATI
+  duration: 2日
   thumbnail: images/gra-015.webp
   description: eSportsチーム・REVATIのコンテンツクリエイター部門に所属していた 破壊神こたろ さんの脱退を告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-015.webp
       alt: esports poster
-                        
+
 - id: gra-016
   title: REVATI Academy 新チーム告知ポスター
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.07.11"
-  duration: 3日
   client: REVATI
+  duration: 3日
   thumbnail: images/gra-016.webp
   description: eSportsチーム・REVATIのOverwatch Academy部門の新チームを告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-016.webp
       alt: esports poster
-                        
+
 - id: gra-017
   title: REVATI Overwatch部門 メンバー脱退告知ポスター
-  type: Graphic Design / Poster & Illustration
   category: graphic
+  tags: [Poster, Illustration]
   date: "2026.08.01"
-  duration: 3日
   client: REVATI
+  duration: 3日
   thumbnail: images/gra-017.webp
   description: eSportsチーム・REVATIのoverwatch部門に所属していた選手4人の脱退を告知する画像およびイラストを制作しました。
   media:
     - type: image
       src: images/gra-017.webp
       alt: esports poster
-                        
+
 - id: gra-018
   title: Creator Hive サービス開始告知ポスターA
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.08.08"
-  duration: 1日
   client: Creator Hive
+  duration: 1日
   thumbnail: images/gra-018.webp
   description: シェアハウス事業 Creator Hive様のサービス開始を告知する画像を制作しました。※没案
   media:
     - type: image
       src: images/gra-018.webp
       alt: poster
-                              
+
 - id: gra-019
   title: Creator Hive サービス開始告知ポスターB
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.08.08"
-  duration: 1日
   client: Creator Hive
+  duration: 1日
   thumbnail: images/gra-019.webp
   description: シェアハウス事業 Creator Hive様のサービス開始を告知する画像を制作しました。※没案
   media:
     - type: image
       src: images/gra-019.webp
       alt: poster
-                              
+
 - id: gra-020
   title: Creator Hive サービス開始告知ポスターC
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster]
   date: "2026.08.08"
-  duration: 1日
   client: Creator Hive
+  duration: 1日
   thumbnail: images/gra-020.webp
   description: シェアハウス事業 Creator Hive様のサービス開始を告知する画像を制作しました。
   media:
     - type: image
       src: images/gra-020.webp
       alt: poster
-                                    
+
 - id: gra-021
   title: X ヘッダー
-  type: Graphic Design / Poster
   category: graphic
+  tags: [Poster, 3DCG, 自主制作]
   date: "2026.09.12"
   duration: 1日
-  client: 自主制作
   thumbnail: images/gra-021.webp
   description: X用のヘッダーを制作しました。Blenderの練習。
   media:
     - type: image
       src: images/gra-021.webp
       alt: header
-                                          
+
 - id: vid-001
   title: sizumu.exe
-  type: Video Production / Ending for YouTube
-  category: video
+  category: others
+  tags: [YouTube Ending]
   date: "2025.04.28"
-  duration: 2週間
   client: 沈む
+  duration: 2週間
   thumbnail: images/vid-001.webp
   description: 配信者の沈む 様のYouTube用エンディングを制作しました。
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=X_w0LHofTYg
-                                                                                    
+
 - id: vid-002
   title: ねこたたき
-  type: Video Production / 配信待機画面
   category: video
+  tags: [配信待機画面]
   date: "2025.05.16"
-  duration: 2週間
   client: 沈む
+  duration: 2週間
   thumbnail: images/vid-002.webp
   description: 配信者の沈む 様の配信待機画面を制作しました。
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=mlBynrWAXLw
-                                                                                          
+
 - id: vid-003
   title: 99DIVINE OWCS ロスター発表映像
-  type: Video Production / Annoucement
   category: video
+  tags: [Announcement]
   date: "2025.08.09"
-  duration: 1週間
   client: 99DIVINE
+  duration: 1週間
   thumbnail: images/vid-003.webp
   description: eSportsチーム 99DIVINE様のOWCS ロスター発表映像を制作しました。
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=2EOMcszIYlo
-                                                                                                
+
 - id: vid-004
   title: Toxic Hamster OWCS ロスター発表映像
-  type: Video Production / Annoucement
   category: video
+  tags: [Announcement]
   date: "2025.08.14"
-  duration: 4日
   client: Toxic Hamster
+  duration: 4日
   thumbnail: images/vid-004.webp
   description: eSportsチーム Toxic Hamster様のOWCS ロスター発表映像を制作しました。
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=D0FidI7c3AE
-                                                                                                      
+
 - id: vid-005
   title: REVATI Community Cup GATEWAY Web映像
-  type: Video Production / for Web
   category: video
+  tags: [Web映像]
   date: "2026.03.26"
-  duration: 2日
   client: REVATI
+  duration: 2日
   thumbnail: images/vid-005.webp
   description: eSportsチーム・REVATIが運営したOverwatchのコミュニティ大会“Gateway”のWebサイト映像を担当しました。
   media:
     - type: youtube
       src: https://youtu.be/Ynp3fbTNWp8
-                                                                                                      
+
 - id: vid-006
   title: REVATI Harutoon 再加入告知映像
-  type: Video Production / Annoucement
   category: video
+  tags: [Announcement]
   date: "2026.05.02"
-  duration: 1日
   client: REVATI
+  duration: 1日
   thumbnail: images/vid-006.webp
   description: eSportsチーム・REVATIのOverwatch部門に関して告知する映像を制作しました。クリップの編集は担当していません。
   media:
     - type: x
       src: https://x.com/revati_jp/status/2052312492572090744?s=20
-                                                                                                            
+
 - id: vid-007
   title: REVATI Hofac CC部門加入告知映像
-  type: Video Production / Annoucement
   category: video
+  tags: [Announcement]
   date: "2026.06.23"
-  duration: 2日
   client: REVATI
+  duration: 2日
   thumbnail: images/vid-007.webp
   description: eSportsチーム・REVATIのコンテンツクリエイター部門に関して告知する映像を制作しました。
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=jqwl7BR4BtM
-                                                                                                            
+
 - id: vid-008
   title: YouTubeエンディング
-  type: Video Production / Ending for YouTube
-  category: video
+  category: others
+  tags: [YouTube Ending]
   date: "2026.08.14"
-  duration: 12日
   client: まかろん
+  duration: 12日
   thumbnail: images/vid-008.webp
   description: 配信者のまかろん 様のYouTube用エンディングを制作しました。
   media:
     - type: youtube
       src: https://youtu.be/Sb0-Y3md0co
-                                                                                                                  
+
 - id: web-001
   title: REVATI Community Cup GATEWAY Webデザイン
-  type: Web Design / LP
-  category: web
+  category: others
+  tags: [Webデザイン, LP]
   date: "2026.05.05"
-  duration: 2週間
   client: REVATI
+  duration: 2週間
   thumbnail: images/web-001.webp
-  description: eSportsチーム・REVATIが運営したOverwatchのコミュニティ大会“Gateway”のWebデザインを担当しました。https://tournament.revati.jp/community/gateway
+  description: "eSportsチーム・REVATIが運営したOverwatchのコミュニティ大会“Gateway”のWebデザインを担当しました。https://tournament.revati.jp/community/gateway"
   media:
     - type: image
       src: images/web-001.webp
 
 - id: vid_e-001
-  title: YouTube企画「Guess The Rank!」動画
-  type: Video Editing / YouTube
-  category: video_e
+  title: "YouTube企画「Guess The Rank!」動画"
+  category: others
+  tags: [動画編集, YouTube]
   date: "2026.02.09"
-  duration: 2週間
   client: REVATI
+  duration: 2週間
   thumbnail: images/vid_e-001.webp
-  description: eSportsチーム・REVATIのYouTube企画「Guess The Rank!」の動画編集を担当しました。
+  description: "eSportsチーム・REVATIのYouTube企画「Guess The Rank!」の動画編集を担当しました。"
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=kTQT8LXNgco
@@ -432,38 +446,38 @@
       src: https://www.youtube.com/watch?v=aLECqdpax5s
 
 - id: vid_e-002
-  title: YouTube企画「Guess The Pro!」動画
-  type: Video Editing / YouTube
-  category: video_e
+  title: "YouTube企画「Guess The Pro!」動画"
+  category: others
+  tags: [動画編集, YouTube]
   date: "2026.05.19"
-  duration: 1週間
   client: REVATI
+  duration: 1週間
   thumbnail: images/vid_e-002.webp
-  description: eSportsチーム・REVATIのYouTube企画「Guess The Pro!」の動画編集を担当しました。
+  description: "eSportsチーム・REVATIのYouTube企画「Guess The Pro!」の動画編集を担当しました。"
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=eJzE6_4N87U
 
 - id: vid_e-003
-  title: YouTube企画「Guess The Rank!」動画
-  type: Video Editing / YouTube
-  category: video_e
+  title: "YouTube企画「Guess The Rank!」動画"
+  category: others
+  tags: [動画編集, YouTube]
   date: "2026.10.04"
-  duration: 1週間
   client: REVATI
+  duration: 1週間
   thumbnail: images/vid_e-003.webp
-  description: eSportsチーム・REVATIのYouTube企画「Guess The Rank!」の動画編集を担当しました。
+  description: "eSportsチーム・REVATIのYouTube企画「Guess The Rank!」の動画編集を担当しました。"
   media:
     - type: youtube
       src: https://www.youtube.com/watch?v=XFo7G_Pa5Qo
 
 - id: vid_e-004
   title: YouTube動画
-  type: Video Editing / YouTube
-  category: video_e
+  category: others
+  tags: [動画編集, YouTube]
   date: "2025.07.16"
-  duration: 3日
   client: STRIKE
+  duration: 3日
   thumbnail: images/vid_e-004.webp
   description: Overwatch プロコーチのSTRIKE様のYouTube動画編集を担当しました。
   media:

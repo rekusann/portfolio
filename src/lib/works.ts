@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import { categoryLabels } from "../data/site";
+import { categories } from "../data/site";
 
 export type WorkData = CollectionEntry<"works">["data"];
 export type WorkMedia = WorkData["media"][number];
@@ -11,14 +11,15 @@ export interface Work {
   path: string;
   /** "2026.10.01" → 20261001（並び替え用） */
   dateKey: number;
-  year: string;
+  /** 表示用の日付 "2026/10/01" */
+  dateLabel: string;
   /** works.yaml に書かれた順番（日付が同じときの並び順） */
   order: number;
   /** 一覧の検索対象となる文字列（小文字） */
   search: string;
 }
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 /** public 以下のパス、または外部URLを表示用URLに変換 */
 export function assetUrl(path = ""): string {
@@ -34,24 +35,29 @@ export function workPath(id: string): string {
   return `${base}works/${id}/`;
 }
 
+/** ホームの一覧を絞り込んだ状態のURL（例：/?tag=3DCG） */
+export function listUrl(params: { cat?: string; tag?: string }): string {
+  const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value) as [string, string][]);
+  const text = query.toString();
+  return text ? `${base}?${text}` : base;
+}
+
 export function toDateKey(date = ""): number {
   const [y = 0, m = 0, d = 0] = date.split(/[./-]/).map((part) => Number(part) || 0);
   return y * 10000 + m * 100 + d;
 }
 
-export function youtubeEmbedUrl(url: string): string {
+export function youtubeId(url: string): string {
   try {
     const parsed = new URL(url);
-    let videoId = "";
-    if (parsed.hostname.includes("youtu.be")) {
-      videoId = parsed.pathname.slice(1);
-    } else if (parsed.hostname.includes("youtube.com")) {
-      videoId = parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop() || "";
+    if (parsed.hostname.includes("youtu.be")) return parsed.pathname.slice(1);
+    if (parsed.hostname.includes("youtube.com")) {
+      return parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop() || "";
     }
-    return videoId ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}` : "";
   } catch {
-    return "";
+    // URL として読めないときは空文字
   }
+  return "";
 }
 
 /** 全作品を新しい順（同日は works.yaml の記述順）で取得 */
@@ -64,17 +70,12 @@ export async function getWorks(): Promise<Work[]> {
       data,
       path: workPath(id),
       dateKey: toDateKey(data.date),
-      year: data.date.slice(0, 4),
+      dateLabel: data.date.replace(/[.-]/g, "/"),
       order,
-      search: [data.title, data.type, data.client, data.category, categoryLabels[data.category]]
+      search: [data.title, data.client, data.description, categories[data.category].label, ...data.tags]
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
     }))
     .sort((a, b) => b.dateKey - a.dateKey || a.order - b.order);
-}
-
-/** 一覧のサムネイル用 alt（最初の画像の alt → タイトル） */
-export function thumbnailAlt(work: Work): string {
-  return work.data.media.find((item) => item.type === "image" && item.alt)?.alt ?? work.data.title;
 }
