@@ -5,7 +5,7 @@
 export const site = {
   name: "nihilnovem.work",
   author: "reku",
-  description: "Portfolio // Graphic Design, Video Production, ...",
+  description: "Portfolio",
   ogImage: "images/og.jpg", // SNS 共有用。LINE などで表示されるよう JPG / PNG にする
   xHandle: "@nihilnovem",
   links: {
