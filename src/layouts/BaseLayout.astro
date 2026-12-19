@@ -14,7 +14,8 @@ interface Props {
     imageAlt?: string;
     type?: "website" | "article";
     /** ヘッダーで現在地として示す項目 */
-    section?: "works" | "profile" | "contact";
+    section?: "works" | "profile" | "contact" | null; // null でヘッダーの現在地を出さない
+    noindex?: boolean; // 検索結果に出さないページ（404 など）
 }
 
 const {
@@ -23,7 +24,8 @@ const {
     image = site.ogImage,
     imageAlt = site.name,
     type = "website",
-    section = "works"
+    section = "works",
+    noindex = false
 } = Astro.props;
 
 const siteUrl = Astro.site ?? Astro.url;
@@ -45,6 +47,7 @@ const imageUrl = absoluteUrl(image, siteUrl);
     <link rel="icon" href={assetUrl("favicon.png")} type="image/png">
     <link rel="apple-touch-icon" href={assetUrl("apple-touch-icon.png")}>
     <meta name="theme-color" content="#0f0f12">
+    {noindex && <meta name="robots" content="noindex">}
     <script is:inline>document.documentElement.classList.add("js");</script>
 
     <!-- フォント。M PLUS 2 は太さを範囲（400〜600）で読み込み、中間の太さも使えるようにする -->

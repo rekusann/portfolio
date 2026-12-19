@@ -104,7 +104,8 @@ src/
 │  ├─ index.astro             トップ（スライダー・作品一覧）
 │  ├─ works/[id].astro        作品ごとのページ（作品の数だけ自動生成）
 │  ├─ profile.astro           Profile
-│  └─ contact.astro           Contact
+│  ├─ contact.astro           Contact
+│  └─ 404.astro               存在しない URL を開いたときのページ
 ├─ scripts/
 │  ├─ works-list.ts           一覧の検索・絞り込み・並び替え・フェードイン
 │  └─ smooth-scroll.ts        なめらかなスクロール
@@ -137,7 +138,12 @@ src/
 
 ## 開発
 
-Node.js（20 以上）が必要。
+Node.js（24 以上）が必要。
+
+`package-lock.json` で依存パッケージの版を固定している。Actions は `npm ci` でこの版どおりに入れる。
+パッケージを足したり更新したりしたら、`package-lock.json` も一緒にコミットする。
+
+`sitemap-index.xml` はビルド時に自動で作られる（`@astrojs/sitemap`）。`public/robots.txt` にその場所を書いてある。
 
 ```bash
 npm install
@@ -169,5 +175,5 @@ npm run build
 - **画像パスは `public/` を含めずに書く。** `public/images/a.webp` → `images/a.webp`
 - **M PLUS 2 の太さは 400〜600 の範囲で読み込んでいる。** 700 などを使いたいときは `BaseLayout.astro` のフォントの URL（`wght@400..600`）も広げる。
 - **SNS のプレビューが更新されない。** Discord や X はカードをしばらくキャッシュする。URL の末尾に `?v=2` などを付けて貼ると取り直される。
-- **OGP 画像は 1200×630 の PNG / JPG が無難。** webp は LINE など一部のサービスで表示されないことがある。
+- **OGP 画像は 1200×630 の PNG / JPG が無難。** webp は LINE など一部のサービスで表示されないことがある。サイト共通の画像（`site.ts` の `ogImage`）は JPG にしてある。作品ページは今のところ `thumbnail`（webp）を使っている。
 - **ファビコンが変わらない。** ブラウザが強くキャッシュするので、シークレットウィンドウで確認する。

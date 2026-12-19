@@ -2,7 +2,7 @@
 import { base } from "../lib/works";
 
 interface Props {
-    section: "works" | "profile" | "contact";
+    section?: "works" | "profile" | "contact" | null;
 }
 
 const { section } = Astro.props;
