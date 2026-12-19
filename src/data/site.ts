@@ -25,7 +25,7 @@ export const site = {
    ========================================================================== */
 
 export const slides = [
-  { src: "videos/slide-01.mp4", work: "vid-007" },
+  { src: "videos/slide-01.mp4", work: "vid-006" },
   { src: "videos/slide-02.mp4", work: "vid-004" },
   { src: "videos/slide-03.mp4", work: "vid-001" }
 ];
