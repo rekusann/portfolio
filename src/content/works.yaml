@@ -23,7 +23,7 @@
 #  ※ 値に「: 」や「#」を含む場合は "" で囲んでください。
 # ==========================================================================
 
-- id: vid-007
+- id: vid-006
   title: "Car Animation \"The First Dose\""
   category: video
   tags: [3DCG]
@@ -31,7 +31,7 @@
   client: 美作小夜子
   role: "Direction, Modeling, Animation"
   duration: 2週間
-  thumbnail: images/vid-007.webp
+  thumbnail: images/vid-006.webp
   description: E-sportsチーム「Dopamine Junkys」の結成発表映像の3DCGアニメーション制作を担当しました。
   media:
     - type: youtube
