@@ -24,7 +24,7 @@ rekuのポートフォリオサイト。https://nihilnovem.work/
   client: クライアント名              # 省略可
   role: Direction, Design           # 担当。省略可
   duration: 3日                      # 制作期間。省略可
-  thumbnail: images/gra-022.webp    # 一覧のサムネイル兼 SNS 共有画像
+  thumbnail: images/gra-022.webp    # 一覧のサムネイル兼 SNS 共有画像（others は省略可）
   description: |                    # 省略可。| を使うと複数行
     1行目
     2行目
@@ -124,7 +124,7 @@ src/
 | ページ | タイトル | 画像 |
 |---|---|---|
 | トップ・Profile・Contact | ページ名 \| nihilnovem.work | `site.ts` の `ogImage` |
-| 作品ページ | `作品名 \| nihilnovem.work` | その作品の `thumbnail` |
+| 作品ページ | `作品名 \| nihilnovem.work` | その作品の `thumbnail`（無ければ `ogImage`） |
 
 ---
 

@@ -22,8 +22,20 @@ const works = defineCollection({
     role: z.string().optional(),
     duration: z.string().optional(),
     description: z.string().default(""),
-    thumbnail: z.string().min(1),
+    // 一覧のカードと SNS 共有に使う画像。others は一覧に画像を出さないので省略できる（「thumbnail:」と空欄でも可）
+    thumbnail: z
+      .string()
+      .nullish()
+      .transform((value) => value || undefined),
     media: z.array(media).default([])
+  }).superRefine((work, context) => {
+    if (work.category !== "others" && !work.thumbnail) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["thumbnail"],
+        message: "video / graphic の作品には thumbnail（サムネイル画像）が必要です"
+      });
+    }
   })
 });
 
