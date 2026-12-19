@@ -1,21 +1,30 @@
 ---
-/* ホーム上部の映像スライダー。映像と秒数は data/site.ts の slides / slideSeconds で設定 */
-import { slides, slideSeconds } from "../data/site";
-import { assetUrl } from "../lib/works";
+/*
+ * ホーム上部の映像スライダー。映像と作品の対応は data/site.ts の slides で設定
+ * それぞれの映像を最後まで再生したら次へ。クリックするとその作品のページを開く
+ */
+import { slides } from "../data/site";
+import { assetUrl, getWorks } from "../lib/works";
+
+const works = await getWorks();
+const items = slides.map(({ src, work: id }) => {
+    const work = works.find((item) => item.id === id);
+    if (!work) throw new Error(`site.ts の slides に、works.yaml にない作品 id「${id}」が指定されています`);
+    return { src: assetUrl(src), href: work.path, title: work.data.title };
+});
 ---
 
-<section class="slider" aria-label="ピックアップ映像" aria-roledescription="カルーセル"
-    data-seconds={slideSeconds} data-starts={JSON.stringify(slides.map((slide) => slide.start))}>
+<section class="slider" aria-label="ピックアップ映像" aria-roledescription="カルーセル">
     <div class="slider__stage">
-        {slides.map(({ src }, i) => (
-            <div class="slide">
-                <video src={assetUrl(src)} muted loop playsinline preload={i === 0 ? "auto" : "metadata"} aria-hidden="true"></video>
-            </div>
+        {items.map(({ src, href, title }, i) => (
+            <a class="slide" href={href} draggable="false" aria-label={`${title}（作品ページを開く）`}>
+                <video src={src} muted playsinline preload={i === 0 ? "auto" : "metadata"} aria-hidden="true"></video>
+            </a>
         ))}
         <button class="slider__toggle" type="button"></button>
     </div>
     <div class="slider__bars">
-        {slides.map((_, i) => (
+        {items.map((_, i) => (
             <button type="button" aria-label={`映像${i + 1}を表示`}><span><i></i></span></button>
         ))}
     </div>
@@ -26,26 +35,28 @@ import { assetUrl } from "../lib/works";
 
     const PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0v14l12-7z"/></svg>';
     const PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg>';
+    const FALLBACK_SECONDS = 8; // 映像が読み込めなかったときに、次へ進むまでの秒数
 
     const root = document.querySelector<HTMLElement>(".slider")!;
     const stage = root.querySelector<HTMLElement>(".slider__stage")!;
     const toggle = root.querySelector<HTMLButtonElement>(".slider__toggle")!;
-    const slides = [...root.querySelectorAll<HTMLElement>(".slide")];
+    const slides = [...root.querySelectorAll<HTMLAnchorElement>(".slide")];
     const videos = slides.map((slide) => slide.querySelector("video")!);
     const bars = [...root.querySelectorAll<HTMLButtonElement>(".slider__bars button")];
     const fills = bars.map((bar) => bar.querySelector("i")!);
-    const seconds = Number(root.dataset.seconds);
-    const starts: number[] = JSON.parse(root.dataset.starts || "[]");
     const positions = slides.map(() => NaN);
 
     let active = 0;
-    let elapsed = 0;
+    let errorTime = 0; // 読み込めなかった映像の経過時間
     let playing = !reducedMotion.matches;
+
+    // 映像が1本だけのときは、その映像を繰り返す
+    if (videos.length === 1) videos[0].loop = true;
 
     function showSlide(index: number) {
         const count = slides.length;
         active = (index + count) % count;
-        elapsed = 0;
+        errorTime = 0;
 
         slides.forEach((slide, i) => {
             // 現在の映像を中央に、残りを左右に置いて無限に回す
@@ -53,9 +64,10 @@ import { assetUrl } from "../lib/works";
             if (position > count / 2) position -= count;
             slide.style.transition = Math.abs(position - positions[i]) > 1 ? "none" : "";
             slide.style.transform = `translateX(${position * 100}%)`;
+            slide.tabIndex = i === active ? 0 : -1;
             positions[i] = position;
         });
-        videos[active].currentTime = starts[active] ?? 0;
+        videos[active].currentTime = 0;
         bars.forEach((bar, i) => {
             if (i === active) bar.setAttribute("aria-current", "true");
             else bar.removeAttribute("aria-current");
@@ -69,28 +81,35 @@ import { assetUrl } from "../lib/works";
         toggle.classList.toggle("is-paused", !playing);
     }
 
+    // 最後まで再生したら次へ
+    videos.forEach((video, i) => {
+        video.addEventListener("ended", () => {
+            if (i === active && slides.length > 1) showSlide(active + 1);
+        });
+    });
+
     let previousTime = 0;
     function tick(now: number) {
         const delta = Math.min((now - previousTime) / 1000, 0.25);
         previousTime = now;
+        const video = videos[active];
 
-        videos.forEach((video, i) => {
-            if (playing && i === active) {
-                if (video.paused) video.play().catch(() => {});
-            } else if (!video.paused) {
-                video.pause();
+        videos.forEach((item, i) => {
+            if (playing && i === active && !item.error) {
+                if (item.paused && !item.ended) item.play().catch(() => {});
+            } else if (!item.paused) {
+                item.pause();
             }
         });
 
-        if (playing) {
-            // 読み込み待ちの間は進めない（読み込みに失敗したときは、止まらず次へ）
-            const video = videos[active];
-            if (video.readyState >= 3 || video.error) elapsed += delta;
-            if (elapsed >= seconds) showSlide(active + 1);
+        // 進み具合は映像の再生位置から（一時停止中は止めた位置のまま）
+        let progress = video.duration ? video.currentTime / video.duration : 0;
+        if (video.error) {
+            if (playing) errorTime += delta;
+            progress = errorTime / FALLBACK_SECONDS;
+            if (errorTime >= FALLBACK_SECONDS) showSlide(active + 1);
         }
-        // 一時停止中は、止めた位置のまま表示する
-        const progress = Math.min(elapsed / seconds, 1);
-        fills[active].style.transform = `translateX(${(progress - 1) * 101}%)`;
+        fills[active].style.transform = `translateX(${(Math.min(progress, 1) - 1) * 101}%)`;
         requestAnimationFrame(tick);
     }
 
@@ -100,19 +119,26 @@ import { assetUrl } from "../lib/works";
         renderToggle();
     });
 
-    // 左右にドラッグ・スワイプで切り替え
+    // 左右にドラッグ・スワイプで切り替え（ドラッグしたときは作品ページを開かない）
     let dragStart: number | null = null;
+    let dragged = false;
     stage.addEventListener("pointerdown", (event) => {
+        dragged = false;
         if (!(event.target as HTMLElement).closest("button")) dragStart = event.clientX;
     });
     window.addEventListener("pointerup", (event) => {
         if (dragStart === null) return;
         const distance = event.clientX - dragStart;
         dragStart = null;
+        if (Math.abs(distance) > 10) dragged = true;
         if (Math.abs(distance) > 50) showSlide(active + (distance < 0 ? 1 : -1));
     });
     window.addEventListener("pointercancel", () => {
         dragStart = null;
+    });
+    stage.addEventListener("click", (event) => {
+        if (dragged && (event.target as HTMLElement).closest(".slide")) event.preventDefault();
+        dragged = false;
     });
 
     showSlide(0);

@@ -19,16 +19,15 @@ export const site = {
 };
 
 /* ==========================================================================
-   ホームのスライダー（12秒ごとに切り替え）
-   src は public 以下のパス、start は再生を始める位置（秒）
+   ホームのスライダー（それぞれ最後まで再生したら次へ。長さは自由）
+   src: 映像（public 以下のパス。1080×320 で作るとそのまま収まる）
+   work: クリックしたときに開く作品の id（works.yaml の id）
    ========================================================================== */
 
-export const slideSeconds = 12;
-
 export const slides = [
-  { src: "videos/slide-01.mp4", start: 0 },
-  { src: "videos/slide-01.mp4", start: 4 }, // TODO: 2本目の映像に差し替え（start は 0 に）
-  { src: "videos/slide-01.mp4", start: 8 } // TODO: 3本目の映像に差し替え（start は 0 に）
+  { src: "videos/slide-01.mp4", work: "vid-007" },
+  { src: "videos/slide-02.mp4", work: "vid-004" },
+  { src: "videos/slide-03.mp4", work: "vid-001" }
 ];
 
 /* ==========================================================================

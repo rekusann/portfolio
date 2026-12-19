@@ -55,10 +55,17 @@ rekuのポートフォリオサイト。https://nihilnovem.work/
 
 ### トップの映像スライダーを変える
 
-1. 映像を `public/videos/` に置く（12秒・1080×320 で作るとそのまま収まる）
-2. `src/data/site.ts` の `slides` を書き換える（`start` は再生を始める位置〈秒〉）
+1. 映像を `public/videos/` に置く（1080×320 で作るとそのまま収まる。長さは自由）
+2. `src/data/site.ts` の `slides` に、映像のパスと、クリックしたときに開く作品の `id` を書く
 
-切り替えの秒数は同じファイルの `slideSeconds`。
+```ts
+export const slides = [
+  { src: "videos/slide-01.mp4", work: "vid-007" },
+  ...
+];
+```
+
+それぞれの映像を最後まで再生したら、次の映像に切り替わる。`works.yaml` にない `id` を書くとビルドが止まる。
 
 ### プロフィール・連絡先を変える
 
@@ -91,7 +98,7 @@ src/
 ├─ components/
 │  ├─ SiteHeader.astro        Works / Profile / Contact のナビ
 │  ├─ SiteFooter.astro        フッター
-│  ├─ Slider.astro            トップの映像スライダー（12秒ごとに切り替え）
+│  ├─ Slider.astro            トップの映像スライダー（最後まで再生したら次へ・クリックで作品ページ）
 │  └─ Tags.astro              作品のタグ（クリックで一覧を絞り込み）
 ├─ pages/
 │  ├─ index.astro             トップ（スライダー・作品一覧）
