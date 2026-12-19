@@ -1,0 +1,16 @@
+---
+/* 存在しない URL（削除・名前を変えた作品など）を開いたときのページ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { base } from "../lib/works";
+---
+
+<BaseLayout title="ページが見つかりません" description="お探しのページは見つかりませんでした。" section={null} noindex>
+    <section class="simple">
+        <h1>404</h1>
+        <p>
+            お探しのページは見つかりませんでした。<br>
+            作品は移動・削除された可能性があります。
+        </p>
+        <p><a class="back" href={base}>← Works</a></p>
+    </section>
+</BaseLayout>
