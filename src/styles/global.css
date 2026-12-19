@@ -134,6 +134,21 @@ h1:focus { outline: none; }
 .slider__bars button[aria-current] span { background: rgb(230 225 200 / .3); }
 .slider__bars i { display: block; height: 100%; border-radius: 4px; background: var(--fg); transform: translateX(-101%); }
 
+/* ---------- 404 ---------- */
+main:has(> .not-found) { display: flex; }  /* 画面の高さいっぱいを使って上下中央に置く */
+.not-found {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 64px;
+  text-align: center;
+}
+.not-found img { display: block; width: min(320px, 70vw); height: auto; }
+.not-found p { margin-top: 32px; color: var(--fg-60); }
+.not-found .back { margin: 20px 0 0; }
+
 /* ---------- 検索・カテゴリ・並び順 ---------- */
 .toolbar {
   display: flex;
