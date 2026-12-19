@@ -246,6 +246,7 @@
   date: "2026.02.09"
   client: REVATI
   duration: 2週間
+  thumbnail:
   description: YouTube動画編集を担当しました。
   media:
     - type: youtube
@@ -260,6 +261,7 @@
   date: "2026.05.19"
   client: REVATI
   duration: 1週間
+  thumbnail:
   description: YouTube動画編集を担当しました。
   media:
     - type: youtube
@@ -272,6 +274,7 @@
   date: "2026.10.04"
   client: REVATI
   duration: 1週間
+  thumbnail:
   description: YouTube動画編集を担当しました。
   media:
     - type: youtube
@@ -284,6 +287,7 @@
   date: "2025.07.16"
   client: STRIKE
   duration: 3日
+  thumbnail:
   description: YouTube動画編集を担当しました。
   media:
     - type: youtube
@@ -296,6 +300,7 @@
   date: "2025.07.16"
   client: STRIKE
   duration: 3日
+  thumbnail:
   description: YouTube動画編集を担当しました。
   media:
     - type: youtube
