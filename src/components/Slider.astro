@@ -12,12 +12,15 @@ const items = slides.map(({ src, work: id }) => {
     if (!work) throw new Error(`site.ts の slides に、works.yaml にない作品 id「${id}」が指定されています`);
     return { src: assetUrl(src), href: work.path, title: work.data.title };
 });
+
+// 読み込んだ時点で1枚目を中央、残りを左右に置いておく（スクリプトが動く前から正しい位置に見せる）
+const initialPosition = (i: number) => (i > items.length / 2 ? i - items.length : i);
 ---
 
 <section class="slider" aria-label="ピックアップ映像" aria-roledescription="カルーセル">
     <div class="slider__stage">
         {items.map(({ src, href, title }, i) => (
-            <a class="slide" href={href} draggable="false" aria-label={`${title}（作品ページを開く）`}>
+            <a class="slide" href={href} draggable="false" aria-label={`${title}（作品ページを開く）`} style={`transform: translateX(${initialPosition(i) * 100}%)`} tabindex={i === 0 ? undefined : -1}>
                 <video src={src} muted playsinline preload={i === 0 ? "auto" : "metadata"} aria-hidden="true"></video>
             </a>
         ))}
@@ -62,7 +65,8 @@ const items = slides.map(({ src, work: id }) => {
             // 現在の映像を中央に、残りを左右に置いて無限に回す
             let position = (i - active + count) % count;
             if (position > count / 2) position -= count;
-            slide.style.transition = Math.abs(position - positions[i]) > 1 ? "none" : "";
+            // 初回と、端から端へ回り込むときはアニメーションさせない
+            slide.style.transition = Number.isNaN(positions[i]) || Math.abs(position - positions[i]) > 1 ? "none" : "";
             slide.style.transform = `translateX(${position * 100}%)`;
             slide.tabIndex = i === active ? 0 : -1;
             positions[i] = position;
