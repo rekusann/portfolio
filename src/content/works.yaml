@@ -134,11 +134,11 @@
   date: "2026.05.05"
   client: REVATI
   duration: 2週間
-  thumbnail: images/web-007.webp
+  thumbnail: images/gra-007.webp
   description: "eSportsチーム・REVATIが運営したOverwatchのコミュニティ大会“Gateway”のWebデザインを担当しました。https://tournament.revati.jp/community/gateway"
   media:
     - type: image
-      src: images/web-007.webp
+      src: images/gra-007.webp
 
 - id: gra-008
   title: REVATI Academy 新チーム告知ポスター
@@ -161,17 +161,17 @@
   date: "2026.08.08"
   client: Creator Hive
   duration: 1日
-  thumbnail: images/gra-018-1.webp
+  thumbnail: images/gra-009-1.webp
   description: シェアハウス事業 Creator Hive様のサービス開始を告知する画像を制作しました。※没案含む
   media:
     - type: image
-      src: images/gra-018-1.webp
+      src: images/gra-009-1.webp
       alt: poster
     - type: image
-      src: images/gra-018-2.webp
+      src: images/gra-009-2.webp
       alt: poster
     - type: image
-      src: images/gra-018-2.webp
+      src: images/gra-009-2.webp
       alt: poster
 
 - id: vid-001
@@ -213,27 +213,27 @@
     - type: youtube
       src: https://www.youtube.com/watch?v=2EOMcszIYlo
 
-- id: vid-005
+- id: vid-004
   title: “REVATI Community Cup GATEWAY” Web映像
   category: video
   tags: [Motion Graphics, Web]
   date: "2026.03.26"
   client: REVATI
   duration: 2日
-  thumbnail: images/vid-005.webp
+  thumbnail: images/vid-004.webp
   description: eSportsチーム・REVATIが運営したOverwatchのコミュニティ大会“Gateway”のWebサイト映像を担当しました。
   media:
     - type: youtube
       src: https://youtu.be/Ynp3fbTNWp8
 
-- id: vid-008
+- id: vid-005
   title: まかろん エンディング
   category: video
   tags: [YouTube Ending]
   date: "2026.08.14"
   client: まかろん
   duration: 12日
-  thumbnail: images/vid-008.webp
+  thumbnail: images/vid-005.webp
   description: 配信者のまかろん 様のYouTube用エンディングを制作しました。
   media:
     - type: youtube
