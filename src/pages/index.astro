@@ -43,7 +43,7 @@ const itemData = (work: Work) => ({
     <ul class="grid" id="grid">
         {cards.map((work) => (
             <li class="card" {...itemData(work)}>
-                <img src={assetUrl(work.data.thumbnail)} alt="" loading="lazy" decoding="async">
+                <img src={assetUrl(work.data.thumbnail ?? "")} alt="" loading="lazy" decoding="async">
                 <a class="card__link" href={work.path} aria-label={work.data.title}></a>
                 <div class="card__body">
                     <h2 class="card__title">{work.data.title}</h2>

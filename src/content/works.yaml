@@ -9,7 +9,7 @@
 #    client: クライアント名               # クライアント（省略可）
 #    role: Direction, Modeling          # 担当（省略可）
 #    duration: 2週間                     # 制作期間（省略可）
-#    thumbnail: images/sample.webp      # 一覧・SNS共有用のサムネイル（public 以下）
+#    thumbnail: images/sample.webp      # 一覧・SNS共有用のサムネイル（public 以下）。others は省略可
 #    description: |                     # 説明（省略可）。| を使うと複数行で書けます
 #      1行目
 #      2行目

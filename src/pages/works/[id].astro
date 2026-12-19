@@ -37,8 +37,8 @@ const parts = description.split(/(https?:\/\/[^\s]+)/);
                     }
                     if (item.type === "youtube") {
                         const id = youtubeId(item.src);
-                        // 最初の動画は作品のサムネイル、2本目以降は YouTube のサムネイルを表示
-                        const poster = i === 0 ? assetUrl(thumbnail) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+                        // 最初の動画は作品のサムネイル（無ければ YouTube のもの）、2本目以降は YouTube のサムネイルを表示
+                        const poster = i === 0 && thumbnail ? assetUrl(thumbnail) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
                         return (
                             <a class="video" href={item.src} target="_blank" rel="noopener noreferrer" data-youtube={id} aria-label="動画を再生">
                                 <img src={poster} alt="" loading="lazy">
@@ -48,7 +48,7 @@ const parts = description.split(/(https?:\/\/[^\s]+)/);
                     }
                     return (
                         <a class="video" href={item.src} target="_blank" rel="noopener noreferrer">
-                            <img src={assetUrl(thumbnail)} alt="" loading="lazy">
+                            {thumbnail && <img src={assetUrl(thumbnail)} alt="" loading="lazy">}
                             <span class="video__label">Xの投稿を見る ↗</span>
                         </a>
                     );
