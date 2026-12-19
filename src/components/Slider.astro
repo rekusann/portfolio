@@ -7,6 +7,9 @@ import { slides } from "../data/site";
 import { assetUrl, getWorks } from "../lib/works";
 
 const works = await getWorks();
+if (works.length === 0) {
+    throw new Error("作品が1件も読み込めませんでした。works.yaml の書き方を確認してください（例：値が「-」や「:」で始まる・含むときは \"\" で囲む）");
+}
 const items = slides.map(({ src, work: id }) => {
     const work = works.find((item) => item.id === id);
     if (!work) throw new Error(`site.ts の slides に、works.yaml にない作品 id「${id}」が指定されています`);
