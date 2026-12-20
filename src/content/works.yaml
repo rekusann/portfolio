@@ -23,6 +23,34 @@
 #  ※ 値に「: 」や「#」を含む場合、値が「-」だけの場合は "" で囲んでください。
 # ==========================================================================
 
+- id: gra-010
+  title: メンバー脱退ポスター
+  category: graphic
+  tags: [Poster, 3DCG]
+  date: "2026.11.17"
+  client: REVATI
+  duration: 2日
+  thumbnail: images/gra-010.webp
+  description: eSportsチーム・REVATIのOverwatch部門に関する告知画像を制作しました。
+  media:
+    - type: image
+      src: images/gra-010.webp
+      alt: esports poster
+
+- id: vid-06
+  title: "ればっちTIMES #26"
+  category: others
+  tags: [動画編集]
+  date: "2026.11.25"
+  client: REVATI
+  duration: 4日
+  thumbnail:
+  description: 動画編集を担当しました。
+  media:
+    - type: x
+      src: https://x.com/revati_jp/status/2125516524127461692?a=mgXaySrVewZJdx12eMc&s=20
+
+
 - id: vid-006
   title: "Car Animation \"The First Dose\""
   category: video
