@@ -57,7 +57,7 @@ const itemData = (work: Work) => ({
     <ul class="list" id="list" hidden>
         {texts.map((work) => (
             <li {...itemData(work)} hidden>
-                <a href={work.path}>{work.data.title}</a>
+                <a href={work.path} title={work.data.title}><span>{work.data.title}</span></a>
                 <time datetime={work.dateLabel.replaceAll("/", "-")}>{work.dateLabel}</time>
             </li>
         ))}
