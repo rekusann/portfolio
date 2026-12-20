@@ -260,7 +260,9 @@ main:has(> .not-found) { display: flex; }  /* 画面の高さいっぱいを使�
 .list { margin-top: 28px; padding: 0; list-style: none; }
 .list li { position: relative; display: flex; align-items: baseline; gap: 24px; padding-left: 20px; }
 .list li::before { content: ""; position: absolute; left: 4px; top: 20px; width: 5px; height: 5px; border-radius: 50%; background: var(--fg-60); }
-.list a { flex: 1; min-width: 0; padding: 8px 0; font-size: 16px; font-weight: 500; line-height: 28px; text-decoration: none; overflow-wrap: anywhere; }
+.list a { flex: 1; min-width: 0; padding: 8px 0; font-size: 15px; font-weight: 500; line-height: 28px; text-decoration: none; }
+/* 長いタイトルは PC では1行、スマホでは2行で「…」にする（全文はマウスを乗せると出る） */
+.list a span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .list a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .list time { color: var(--fg-60); font-size: 14px; font-variant-numeric: tabular-nums; }
 
@@ -394,6 +396,8 @@ main:has(> .not-found) { display: flex; }  /* 画面の高さいっぱいを使�
   .specs div { grid-template-columns: 108px minmax(0, 1fr); padding: 6px 0; }
   .simple { padding-top: 32px; }
   .footer { margin-top: 64px; }
+  .list li { gap: 12px; }
+  .list a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
